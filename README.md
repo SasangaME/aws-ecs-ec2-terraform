@@ -8,33 +8,7 @@ Production-ready, modular Terraform infrastructure for deploying containerized a
 
 ## Architecture Overview
 
-```
-Internet Users
-    |
-Internet Gateway (IGW)
-    |
-+---------------------------------------------+
-|  VPC (10.x.0.0/16)                          |
-|                                              |
-|  +-- Public Subnets (ALB + NAT) ----------+ |
-|  |  us-east-1a          us-east-1b        | |
-|  |  [ALB]               [NAT GW]          | |
-|  +-----------|---------------|-----------+ |
-|              |               |              |
-|  +-- Private Subnets (EC2 Instances) ----+ |
-|  |  us-east-1a          us-east-1b        | |
-|  |                                        | |
-|  |  [EC2: ECS Agent]    [EC2: ECS Agent]  | |
-|  |    [Task 1]            [Task 2]        | |
-|  |    [Task 3]                            | |
-|  +----------------------------------------+ |
-|                                              |
-|  ECS Cluster: dev-ec2-cluster               |
-|  Capacity Provider -> ASG (managed scaling) |
-+---------------------------------------------+
-    |
-CloudWatch Logs (/ecs/dev/web-app)
-```
+![Architecture Diagram](architecture.svg)
 
 ---
 

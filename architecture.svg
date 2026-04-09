@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f1923;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a2a3a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="vpcGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3a5c;stop-opacity:0.6" />
+      <stop offset="100%" style="stop-color:#0d2137;stop-opacity:0.6" />
+    </linearGradient>
+    <linearGradient id="pubSubnet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2d6a4f;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#1b4332;stop-opacity:0.5" />
+    </linearGradient>
+    <linearGradient id="privSubnet" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5c3d2e;stop-opacity:0.5" />
+      <stop offset="100%" style="stop-color:#3d251c;stop-opacity:0.5" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.3" />
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64b5f6" />
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#81c784" />
+    </marker>
+    <marker id="arrowOrange" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ffb74d" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="760" fill="url(#bgGrad)" rx="8" />
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e0e0e0" font-size="20" font-weight="600" letter-spacing="0.5">AWS ECS EC2 Architecture</text>
+  <text x="480" y="58" text-anchor="middle" fill="#78909c" font-size="11">Terraform + Terragrunt · Multi-Environment · EC2 Launch Type</text>
+
+  <!-- Internet Users -->
+  <g filter="shadow">
+    <rect x="400" y="72" width="160" height="36" rx="18" fill="#37474f" stroke="#546e7a" stroke-width="1" />
+    <text x="444" y="95" fill="#b0bec5" font-size="16">&#x1f310;</text>
+    <text x="464" y="95" fill="#eceff1" font-size="12" font-weight="500">Internet Users</text>
+  </g>
+
+  <!-- Arrow: Users -> IGW -->
+  <line x1="480" y1="108" x2="480" y2="132" stroke="#64b5f6" stroke-width="1.5" marker-end="url(#arrowhead)" />
+
+  <!-- Internet Gateway -->
+  <g filter="shadow">
+    <rect x="410" y="132" width="140" height="32" rx="6" fill="#1565c0" stroke="#42a5f5" stroke-width="1" />
+    <text x="480" y="153" text-anchor="middle" fill="#e3f2fd" font-size="11" font-weight="600">Internet Gateway</text>
+  </g>
+
+  <!-- VPC Box -->
+  <rect x="60" y="180" width="840" height="490" rx="10" fill="url(#vpcGrad)" stroke="#1e88e5" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="80" y="202" fill="#64b5f6" font-size="13" font-weight="600">VPC</text>
+  <text x="118" y="202" fill="#5a8ab5" font-size="11">(10.x.0.0/16)</text>
+
+  <!-- Arrow: IGW -> VPC -->
+  <line x1="480" y1="164" x2="480" y2="220" stroke="#64b5f6" stroke-width="1.5" marker-end="url(#arrowhead)" />
+
+  <!-- Public Subnets Region -->
+  <rect x="85" y="215" width="790" height="130" rx="8" fill="url(#pubSubnet)" stroke="#4caf50" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="105" y="236" fill="#81c784" font-size="11" font-weight="600">Public Subnets</text>
+
+  <!-- AZ-a Public -->
+  <rect x="110" y="245" width="350" height="85" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+  <text x="125" y="262" fill="#78909c" font-size="9">us-east-1a</text>
+
+  <!-- ALB -->
+  <g filter="shadow">
+    <rect x="135" y="272" width="180" height="44" rx="6" fill="#0d47a1" stroke="#1976d2" stroke-width="1" />
+    <text x="225" y="290" text-anchor="middle" fill="#bbdefb" font-size="10" font-weight="600">Application Load Balancer</text>
+    <text x="225" y="305" text-anchor="middle" fill="#64b5f6" font-size="9">HTTP/HTTPS · Port 80/443</text>
+  </g>
+
+  <!-- AZ-b Public -->
+  <rect x="500" y="245" width="350" height="85" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+  <text x="515" y="262" fill="#78909c" font-size="9">us-east-1b</text>
+
+  <!-- NAT Gateway -->
+  <g filter="shadow">
+    <rect x="540" y="272" width="160" height="44" rx="6" fill="#1b5e20" stroke="#388e3c" stroke-width="1" />
+    <text x="620" y="290" text-anchor="middle" fill="#c8e6c9" font-size="10" font-weight="600">NAT Gateway</text>
+    <text x="620" y="305" text-anchor="middle" fill="#81c784" font-size="9">Outbound Internet Access</text>
+  </g>
+
+  <!-- Private Subnets Region -->
+  <rect x="85" y="362" width="790" height="225" rx="8" fill="url(#privSubnet)" stroke="#ff9800" stroke-width="1" stroke-dasharray="4,2" />
+  <text x="105" y="383" fill="#ffb74d" font-size="11" font-weight="600">Private Subnets</text>
+  <text x="204" y="383" fill="#a1887f" font-size="9">(No Direct Internet Access)</text>
+
+  <!-- Arrow: ALB -> Private -->
+  <line x1="225" y1="316" x2="225" y2="408" stroke="#64b5f6" stroke-width="1.5" marker-end="url(#arrowhead)" />
+  <text x="233" y="360" fill="#5a8ab5" font-size="8">Dynamic Port</text>
+
+  <!-- Arrow: NAT connection -->
+  <line x1="620" y1="316" x2="620" y2="408" stroke="#81c784" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowGreen)" />
+  <text x="628" y="360" fill="#6d9b6f" font-size="8">Outbound</text>
+
+  <!-- Auto Scaling Group wrapper -->
+  <rect x="100" y="393" width="770" height="180" rx="8" fill="rgba(255,152,0,0.08)" stroke="#ff9800" stroke-width="1.5" stroke-dasharray="6,3" />
+  <text x="120" y="412" fill="#ffb74d" font-size="11" font-weight="600">Auto Scaling Group (ASG)</text>
+  <text x="328" y="412" fill="#a1887f" font-size="9">Min/Max/Desired · Launch Template · ECS-Optimized AMI · Instance Refresh</text>
+
+  <!-- AZ-a Private -->
+  <rect x="115" y="420" width="350" height="140" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+  <text x="130" y="437" fill="#78909c" font-size="9">us-east-1a</text>
+
+  <!-- EC2 Instance 1 -->
+  <g filter="shadow">
+    <rect x="130" y="445" width="320" height="102" rx="6" fill="#2a1f14" stroke="#ff8f00" stroke-width="1" />
+    <text x="145" y="463" fill="#ffe0b2" font-size="10" font-weight="600">EC2 Instance · ECS Agent</text>
+    <text x="145" y="476" fill="#a1887f" font-size="8">t3.medium/large · SSM Enabled</text>
+
+    <!-- Tasks in instance 1 -->
+    <rect x="145" y="485" width="135" height="48" rx="4" fill="#1a237e" stroke="#3949ab" stroke-width="0.8" />
+    <text x="212" y="504" text-anchor="middle" fill="#9fa8da" font-size="9" font-weight="600">Task 1</text>
+    <text x="212" y="518" text-anchor="middle" fill="#7986cb" font-size="8">Container · Bridge</text>
+
+    <rect x="295" y="485" width="135" height="48" rx="4" fill="#1a237e" stroke="#3949ab" stroke-width="0.8" />
+    <text x="362" y="504" text-anchor="middle" fill="#9fa8da" font-size="9" font-weight="600">Task 2</text>
+    <text x="362" y="518" text-anchor="middle" fill="#7986cb" font-size="8">Container · Bridge</text>
+  </g>
+
+  <!-- AZ-b Private -->
+  <rect x="500" y="420" width="350" height="140" rx="6" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5" />
+  <text x="515" y="437" fill="#78909c" font-size="9">us-east-1b</text>
+
+  <!-- EC2 Instance 2 -->
+  <g filter="shadow">
+    <rect x="515" y="445" width="320" height="102" rx="6" fill="#2a1f14" stroke="#ff8f00" stroke-width="1" />
+    <text x="530" y="463" fill="#ffe0b2" font-size="10" font-weight="600">EC2 Instance · ECS Agent</text>
+    <text x="530" y="476" fill="#a1887f" font-size="8">t3.medium/large · SSM Enabled</text>
+
+    <!-- Task in instance 2 -->
+    <rect x="530" y="485" width="135" height="48" rx="4" fill="#1a237e" stroke="#3949ab" stroke-width="0.8" />
+    <text x="597" y="504" text-anchor="middle" fill="#9fa8da" font-size="9" font-weight="600">Task 3</text>
+    <text x="597" y="518" text-anchor="middle" fill="#7986cb" font-size="8">Container · Bridge</text>
+
+    <!-- Empty slot -->
+    <rect x="680" y="485" width="135" height="48" rx="4" fill="rgba(26,35,126,0.3)" stroke="#3949ab" stroke-width="0.5" stroke-dasharray="3,2" />
+    <text x="747" y="507" text-anchor="middle" fill="#5c6bc0" font-size="8" opacity="0.6">Available Capacity</text>
+  </g>
+
+  <!-- ECS Cluster + Capacity Provider bar -->
+  <rect x="85" y="600" width="790" height="56" rx="8" fill="rgba(13,71,161,0.2)" stroke="#1565c0" stroke-width="1" />
+  <text x="480" y="620" text-anchor="middle" fill="#64b5f6" font-size="12" font-weight="600">ECS Cluster</text>
+  <text x="480" y="638" text-anchor="middle" fill="#5a8ab5" font-size="9">Capacity Provider &#x2192; ASG (Managed Scaling · Target 80%) · Spread Placement · Container Insights</text>
+
+  <!-- Bidirectional arrow: Capacity Provider <-> ASG -->
+  <line x1="480" y1="600" x2="480" y2="577" stroke="#ffb74d" stroke-width="1.5" marker-end="url(#arrowOrange)" />
+  <text x="490" y="592" fill="#a1887f" font-size="7">Capacity Provider</text>
+
+  <!-- Bottom services row -->
+  <!-- CloudWatch -->
+  <g filter="shadow">
+    <rect x="60" y="695" width="180" height="42" rx="6" fill="#4a148c" stroke="#7b1fa2" stroke-width="1" />
+    <text x="150" y="713" text-anchor="middle" fill="#e1bee7" font-size="10" font-weight="600">CloudWatch Logs</text>
+    <text x="150" y="728" text-anchor="middle" fill="#ba68c8" font-size="8">/ecs/&lt;env&gt;/web-app</text>
+  </g>
+
+  <!-- IAM -->
+  <g filter="shadow">
+    <rect x="270" y="695" width="150" height="42" rx="6" fill="#b71c1c" stroke="#e53935" stroke-width="1" />
+    <text x="345" y="713" text-anchor="middle" fill="#ffcdd2" font-size="10" font-weight="600">IAM Roles</text>
+    <text x="345" y="728" text-anchor="middle" fill="#ef9a9a" font-size="8">Exec · Task · Instance</text>
+  </g>
+
+  <!-- ECR -->
+  <g filter="shadow">
+    <rect x="450" y="695" width="150" height="42" rx="6" fill="#e65100" stroke="#f57c00" stroke-width="1" />
+    <text x="525" y="713" text-anchor="middle" fill="#ffe0b2" font-size="10" font-weight="600">ECR</text>
+    <text x="525" y="728" text-anchor="middle" fill="#ffcc80" font-size="8">Container Registry</text>
+  </g>
+
+  <!-- S3/DynamoDB State -->
+  <g filter="shadow">
+    <rect x="630" y="695" width="180" height="42" rx="6" fill="#004d40" stroke="#00897b" stroke-width="1" />
+    <text x="720" y="713" text-anchor="middle" fill="#b2dfdb" font-size="10" font-weight="600">S3 + DynamoDB</text>
+    <text x="720" y="728" text-anchor="middle" fill="#80cbc4" font-size="8">Terraform State &amp; Locking</text>
+  </g>
+
+  <!-- Arrows to bottom services -->
+  <line x1="200" y1="656" x2="150" y2="693" stroke="#ba68c8" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="380" y1="656" x2="345" y2="693" stroke="#ef5350" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="525" y1="656" x2="525" y2="693" stroke="#ffb74d" stroke-width="1" stroke-dasharray="3,2" />
+  <line x1="650" y1="656" x2="720" y2="693" stroke="#80cbc4" stroke-width="1" stroke-dasharray="3,2" />
+
+  <!-- Legend (bottom-right) -->
+  <text x="870" y="715" text-anchor="end" fill="#546e7a" font-size="8">Managed by</text>
+  <text x="870" y="729" text-anchor="end" fill="#546e7a" font-size="8">Terraform + Terragrunt</text>
+</svg>
